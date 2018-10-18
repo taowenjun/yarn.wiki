@@ -1,6 +1,6 @@
 Hadoop Yarn分为5部分：API、Common、Applications、Client和Server，他们的内容具体如下：
 
-YARN API（hadoop-yarn-api目录）：给出了YARN内存涉及的4个主要RPC协议的Java声明和Protocol Buffers定义，这4个RPC协议分别是ApplicationClientProtocol、ApplicationMasterProtocol、ContainerManagementProtocol和ResourceManagerAdministrationProtocol。
+YARN API（hadoop-yarn-api目录）：给出了YARN内存涉及的4个主要RPC协议的Java声明和Protocol Buffers定义，这4个RPC协议分别是ApplicationClientProtocol、ApplicationMasterProtocol、ContainerManagementProtocol和。
 
 YARN Common（hadoop-yarn-common目录）：该部分包含了YARN底层库实现，包括事件库、服务库、状态机库、Web界面库等。
 
