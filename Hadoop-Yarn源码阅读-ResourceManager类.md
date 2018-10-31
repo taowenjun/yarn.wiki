@@ -26,6 +26,7 @@ ResourceManager有如下属性：
    * RM is active when (1) HA is disabled, or (2) HA is enabled and the RM is
    * in Active state.
    */
+
   protected RMActiveServices activeServices;
 
   protected RMSecretManagerService rmSecretManagerService;
