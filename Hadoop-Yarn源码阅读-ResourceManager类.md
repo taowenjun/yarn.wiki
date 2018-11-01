@@ -43,25 +43,25 @@ ResourceManager有如下属性：
 
   protected NodesListManager nodesListManager;
 
-  protected RMAppManager rmAppManager;
+  protected RMAppManager rmAppManager;  //管理RM应用
 
-  protected ApplicationACLsManager applicationACLsManager;
+  protected ApplicationACLsManager applicationACLsManager;    //管理应用访问控制列表
 
-  protected QueueACLsManager queueACLsManager;
+  protected QueueACLsManager queueACLsManager;        //管理队列访问控制列表
 
-  private FederationStateStoreService federationStateStoreService;
+  private FederationStateStoreService federationStateStoreService;    //提供加入联邦服务
 
   private WebApp webApp;
 
-  private AppReportFetcher fetcher = null;
+  private AppReportFetcher fetcher = null;        
 
   protected ResourceTrackerService resourceTracker;
 
-  private JvmMetrics jvmMetrics;
+  private JvmMetrics jvmMetrics;    //JVM相关的度量
 
   private boolean curatorEnabled = false;
 
-  private ZKCuratorManager zkManager;
+  private ZKCuratorManager zkManager;     //操作ZK
 
   private final String zkRootNodePassword = Long.toString(new SecureRandom().nextLong());
 
