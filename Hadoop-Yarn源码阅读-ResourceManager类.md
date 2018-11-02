@@ -12,7 +12,7 @@ ResourceManager有如下属性：
 
   // "Always On" services. 不考虑HA状态
  
-  protected RMContextImpl rmContext;
+  protected RMContextImpl rmContext;  
 
   private Dispatcher rmDispatcher;
 
@@ -31,21 +31,25 @@ ResourceManager有如下属性：
 
   protected RMSecretManagerService rmSecretManagerService;
 
-  protected ResourceScheduler scheduler;
+  protected ResourceScheduler scheduler;  
 
   protected ReservationSystem reservationSystem;
 
-  private ClientRMService clientRM;
+  private ClientRMService clientRM;//这个服务实现了基本的客户端到ResourceManager的接口ApplicationClientProtocol。该组件处理所有来自客户端到ResourceManager的远程过程调用（RPC）通信，包括如下的操作：
+* 应用程序的提交
+* 应用程序的终止
+* 获取应用程序，队列，集群统计，用户ACL及更多的信息
 
   protected ApplicationMasterService masterService;
 
   protected NMLivelinessMonitor nmLivelinessMonitor;
 
-  protected NodesListManager nodesListManager;
+  protected NodesListManager nodesListManager;  //在ResourceManager内存中的一个集合，包括有效的节点和被排除的节点。他通过读
+yarn.resourcemanager.nodes.include-path和yarn.resourcemanager.nodes.exclude-path说明的主机配置文件的属性，根据这些文件初始化节点的列表。他也跟踪由管理员明确进行退役的节点。
 
   protected RMAppManager rmAppManager;  //管理RM应用
 
-  protected ApplicationACLsManager applicationACLsManager;    //管理应用访问控制列表
+  protected ApplicationACLsManager applicationACLsManager;    //类似客户端和管理员的请求这样面向用户的API，ResourceManager需要进行控制，这样只有认证过的用户可以访问。这个组件管理了每个应用程序的ACL，确保他们得到实施。ResourceManager可以通过设置配置属性yarn.acl.enable为true来启用应用程序的ACL。有两种类型的应用程序访问：查看和修改应用程序。查看访问的ACL决定哪些用户可以通过RPC接口查看一些或者所有应用程序的相关细节，Web UI及Web服务。修改的ACL决定哪些用户可以“修改”应用程序（杀死应用程序等）。
 
   protected QueueACLsManager queueACLsManager;        //管理队列访问控制列表
 
