@@ -2,7 +2,7 @@ ResourceManager类是Yarn核心组件RM的实现。
 
 首先看一下main方法：如果-format-state-store，删除RMStateStore，否则正常启动
 
-public static void main(String argv[]) {
+   public static void main(String argv[]) {
 
       Configuration conf = new YarnConfiguration();
       GenericOptionsParser hParser = new GenericOptionsParser(conf, argv);
@@ -25,6 +25,7 @@ public static void main(String argv[]) {
         resourceManager.init(conf);
         resourceManager.start();
       }
+
   }
 
 ResourceManager有如下属性：
